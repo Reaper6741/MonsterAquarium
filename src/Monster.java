@@ -2,7 +2,6 @@
 import java.awt.Graphics2D;
 import java.awt.image.BufferStrategy;
 import java.awt.*;
-import java.sql.SQLOutput;
 import javax.swing.JFrame;
 import javax.swing.JPanel;//*******************************************************************************
 // Class Definition Section
@@ -55,9 +54,9 @@ import javax.swing.JPanel;//****************************************************
             randnumber = (int)(Math.random() * 10)+1;
             //variable and objects
             //create (construct) the objects needed for the game and load up
-            JohnPic = Toolkit.getDefaultToolkit().getImage("astronaut.png");
-            rayPic = Toolkit.getDefaultToolkit().getImage("Astroid.png");//load the picture
-            backgroundPic = Toolkit.getDefaultToolkit().getImage("Fortnite.jpg");
+            JohnPic = Toolkit.getDefaultToolkit().getImage("JohnCena.png");
+            rayPic = Toolkit.getDefaultToolkit().getImage("RayMysterio.png");//load the picture
+            backgroundPic = Toolkit.getDefaultToolkit().getImage("ring.png");
             John = new Wrestler(10,100);
             John2 = new Wrestler(300,10);
             John3 = new Wrestler((int)(Math.random() * 900),(int)(Math.random() * 600));
@@ -93,7 +92,9 @@ import javax.swing.JPanel;//****************************************************
                 moveThings();  //move all the game objects
                 render();  // paint the graphics
                 pause(20); // sleep for 10 ms
+
             }
+
         }
 
 
@@ -105,6 +106,7 @@ import javax.swing.JPanel;//****************************************************
             John2.move();
             John3.move();
             ray1.move();
+
         }
 
         public void crashing(){
@@ -179,6 +181,8 @@ import javax.swing.JPanel;//****************************************************
             g.drawImage(JohnPic, John2.xpos, John2.ypos, John2.width, John2.height, null);
             g.drawImage(JohnPic, John3.xpos, John3.ypos, John3.width, John3.height, null);
             g.drawImage(rayPic, ray1.xpos, ray1.ypos, ray1.width, ray1.height, null);
+
+
             g.dispose();
 
             bufferStrategy.show();

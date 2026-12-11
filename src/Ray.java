@@ -1,6 +1,6 @@
 import java.awt.*;
 
-public class Aquarium {
+public class Ray {
 
         /**
          * Created by chales on 11/6/2017.
@@ -29,7 +29,7 @@ public class Aquarium {
 
         //This is a SECOND constructor that takes 3 parameters.  This allows us to specify the hero's name and position when we build it.
         // if you put in a String, an int and an int the program will use this constructor instead of the one above.
-        public Aquarium(int pXpos, int pYpos) {
+        public Ray(int pXpos, int pYpos) {
             xpos = pXpos;
             ypos = pYpos;
             dx =3;
@@ -74,4 +74,3 @@ public class Aquarium {
 
 
     }
-}
