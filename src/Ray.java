@@ -34,8 +34,8 @@ public class Ray {
             ypos = pYpos;
             dx =3;
             dy =6;
-            width = 50;
-            height = 50;
+            width = 100;
+            height = 100;
             isAlive = true;
             hitbox= new Rectangle(xpos, ypos, width, height);
             isCrashing = false;

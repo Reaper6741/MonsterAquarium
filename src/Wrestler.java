@@ -31,8 +31,8 @@ public class Wrestler {
         ypos = pYpos;
         dx =1;
         dy =0;
-        width = 60;
-        height = 60;
+        width = 150;
+        height = 150;
         isAlive = true;
         hitbox= new Rectangle(xpos, ypos, width, height);
         isCrashing = false;

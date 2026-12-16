@@ -25,12 +25,14 @@ import javax.swing.JPanel;//****************************************************
         public Image JohnPic;
         public Image backgroundPic;
         public Image rayPic;
+        public Image UnderPic;
+        public Image HulkPic;
 
         //Declare the objects used in the program
         //These are things that are made up of more than one variable type
         public Wrestler John;
-        public Wrestler John2;
-        public Wrestler John3;
+        public Wrestler Undertaker;
+        public Wrestler HulkHogan;
         public int randnumber;
         public Ray ray1;
 
@@ -55,16 +57,20 @@ import javax.swing.JPanel;//****************************************************
             //variable and objects
             //create (construct) the objects needed for the game and load up
             JohnPic = Toolkit.getDefaultToolkit().getImage("JohnCena.png");
-            rayPic = Toolkit.getDefaultToolkit().getImage("RayMysterio.png");//load the picture
+            rayPic = Toolkit.getDefaultToolkit().getImage("Ray.png");//load the picture
             backgroundPic = Toolkit.getDefaultToolkit().getImage("ring.png");
+            UnderPic = Toolkit.getDefaultToolkit().getImage("Undertaker.png");
+            HulkPic = Toolkit.getDefaultToolkit().getImage("HulkHogan.png");
             John = new Wrestler(10,100);
-            John2 = new Wrestler(300,10);
-            John3 = new Wrestler((int)(Math.random() * 900),(int)(Math.random() * 600));
+            Undertaker = new Wrestler(300,10);
+            HulkHogan = new Wrestler((int)(Math.random() * 900),(int)(Math.random() * 600));
             System.out.println(John.dx);
-            John.dx= 25;
-            John2.dy= randnumber;
-            John3.dx= randnumber;
-            John3.dy= randnumber;
+            John.dx= 5;
+            John.dy= 3;
+
+            Undertaker.dy= randnumber;
+            HulkHogan.dx= randnumber;
+            HulkHogan.dy= randnumber;
             //	ray1.dy= randnumber;
             ray1 = new Ray((int)(Math.random() * 900),(int)(Math.random() * 600));
 
@@ -91,7 +97,7 @@ import javax.swing.JPanel;//****************************************************
 
                 moveThings();  //move all the game objects
                 render();  // paint the graphics
-                pause(20); // sleep for 10 ms
+                pause(10); // sleep for 10 ms
 
             }
 
@@ -103,32 +109,107 @@ import javax.swing.JPanel;//****************************************************
             //calls the move( ) code in the objects
             crashing();
             John.move();
-            John2.move();
-            John3.move();
+            Undertaker.move();
+            HulkHogan.move();
             ray1.move();
             John.bounce();
-            John2.bounce();
-            John3.bounce();
+            Undertaker.bounce();
+            HulkHogan.bounce();
 
 
         }
 
         public void crashing(){
-            if(John.hitbox.intersects(John2.hitbox)&& John.isCrashing == false){//when they are intersecting
+            if(John.hitbox.intersects(Undertaker.hitbox)&& John.isCrashing == false){//when they are intersecting
                 System.out.println("crash");
                 John.dx=-John.dx;
-                John2.dx=-John2.dx;
-                John.width= John.width + 10;
-                John.height=John.height + 10;
-                John2.width= John2.width + 10;
-                John2.height=John2.height + 10;
+                Undertaker.dx=-Undertaker.dx;
+                John.width= John.width - 10;
+                John.height=John.height - 10;
+                Undertaker.width= Undertaker.width - 10;
+                Undertaker.height=Undertaker.height - 10;
 
                 John.isCrashing = true;
 
             }
+            if(ray1.hitbox.intersects(Undertaker.hitbox)&& ray1.isCrashing == false){//when they are intersecting
+                System.out.println("crash");
+                ray1.dx=-ray1.dx;
+                Undertaker.dx=-Undertaker.dx;
+                ray1.width= ray1.width - 10;
+                ray1.height=ray1.height - 10;
+                Undertaker.width= Undertaker.width - 10;
+                Undertaker.height=Undertaker.height - 10;
 
-            if(!John.hitbox.intersects(John2.hitbox)){//when they are not intersecting
+                ray1.isCrashing = true;
+
+            }
+            if(ray1.hitbox.intersects(John.hitbox)&& ray1.isCrashing == false){//when they are intersecting
+                System.out.println("crash");
+                ray1.dx=-ray1.dx;
+                John.dx=-John.dx;
+                ray1.width= ray1.width - 10;
+                ray1.height=ray1.height - 10;
+                John.width= John.width - 10;
+                John.height=John.height - 10;
+
+                ray1.isCrashing = true;
+
+            }
+            if(HulkHogan.hitbox.intersects(John.hitbox)&& HulkHogan.isCrashing == false){//when they are intersecting
+                System.out.println("crash");
+                HulkHogan.dx=-HulkHogan.dx;
+                John.dx=-John.dx;
+                HulkHogan.width= HulkHogan.width - 10;
+                HulkHogan.height=HulkHogan.height - 10;
+                John.width= John.width - 10;
+                John.height=John.height - 10;
+
+                HulkHogan.isCrashing = true;
+
+            }
+            if(HulkHogan.hitbox.intersects(ray1.hitbox)&& HulkHogan.isCrashing == false){//when they are intersecting
+                System.out.println("crash");
+                HulkHogan.dx=-HulkHogan.dx;
+                ray1.dx=-ray1.dx;
+                HulkHogan.width= HulkHogan.width - 10;
+                HulkHogan.height=HulkHogan.height - 10;
+                ray1.width= ray1.width - 10;
+                ray1.height=ray1.height - 10;
+
+                HulkHogan.isCrashing = true;
+
+            }
+            if(HulkHogan.hitbox.intersects(Undertaker.hitbox)&& HulkHogan.isCrashing == false){//when they are intersecting
+                System.out.println("crash");
+                HulkHogan.dx=-HulkHogan.dx;
+                Undertaker.dx=-Undertaker.dx;
+                HulkHogan.width= HulkHogan.width - 10;
+                HulkHogan.height=HulkHogan.height - 10;
+                Undertaker.width= Undertaker.width - 10;
+                Undertaker.height=Undertaker.height - 10;
+
+                HulkHogan.isCrashing = true;
+
+            }
+
+            if(!John.hitbox.intersects(Undertaker.hitbox)){//when they are not intersecting
                 John.isCrashing = false;
+            }
+            if(!ray1.hitbox.intersects(Undertaker.hitbox)){//when they are not intersecting
+                ray1.isCrashing = false;
+            }
+            if(!ray1.hitbox.intersects(John.hitbox)){//when they are not intersecting
+                ray1.isCrashing = false;
+            }
+            if(!HulkHogan.hitbox.intersects(John.hitbox)){//when they are not intersecting
+                HulkHogan.isCrashing = false;
+            }
+            if(!HulkHogan.hitbox.intersects(ray1.hitbox)){//when they are not intersecting
+                HulkHogan.isCrashing = false;
+            }
+            if(!HulkHogan.hitbox.intersects(Undertaker.hitbox)){//when they are not intersecting
+                HulkHogan.isCrashing = false;
             }
 
         }
@@ -182,8 +263,8 @@ import javax.swing.JPanel;//****************************************************
 
             //draw the image of the astronaut
             g.drawImage(JohnPic, John.xpos, John.ypos, John.width, John.height, null);
-            g.drawImage(JohnPic, John2.xpos, John2.ypos, John2.width, John2.height, null);
-            g.drawImage(JohnPic, John3.xpos, John3.ypos, John3.width, John3.height, null);
+            g.drawImage(UnderPic, Undertaker.xpos, Undertaker.ypos, Undertaker.width, Undertaker.height, null);
+            g.drawImage(HulkPic, HulkHogan.xpos, HulkHogan.ypos, HulkHogan.width, HulkHogan.height, null);
             g.drawImage(rayPic, ray1.xpos, ray1.ypos, ray1.width, ray1.height, null);
 
 
