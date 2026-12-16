@@ -106,6 +106,10 @@ import javax.swing.JPanel;//****************************************************
             John2.move();
             John3.move();
             ray1.move();
+            John.bounce();
+            John2.bounce();
+            John3.bounce();
+
 
         }
 
